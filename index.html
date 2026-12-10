@@ -1,193 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DadeHVAC | AC &amp; HVAC Repair Requests in Miami-Dade County</title>
-  <meta name="description" content="Request AC repair, HVAC maintenance, or installation in Miami-Dade County. We connect you with independent local HVAC professionals in Miami, Hialeah, Coral Gables, Doral, and Homestead." />
-  <style>
-    :root { --primary: #112240; --accent: #fbbf24; --accent-hover: #f59e0b; --dark: #0a192f; --light: #f8fafc; --text: #1e293b; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
-    body { background: var(--light); color: var(--text); line-height: 1.6; }
-    header { background: var(--dark); color: #fff; padding: 16px 24px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .nav { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 1.4rem; font-weight: bold; letter-spacing: 0.5px; color: #fff; text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .nav-links a { color: #e2e8f0; text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links a.btn-cta { margin-left: 20px; color: var(--dark); }
-    .btn-cta { background: var(--accent); color: var(--dark); padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; display: inline-block; }
-    .btn-cta:hover { background: var(--accent-hover); }
-    .hero { background: linear-gradient(135deg, var(--primary), var(--dark)); color: #fff; padding: 75px 24px; text-align: center; }
-    .hero h1 { font-size: 2.2rem; max-width: 820px; margin: 0 auto 16px; }
-    .hero p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 28px; color: #cbd5e1; }
-    .hero .btn-cta { padding: 14px 28px; font-size: 1.05rem; }
-    .container { max-width: 1100px; margin: auto; padding: 50px 24px; }
-    .section-title { text-align: center; font-size: 1.7rem; color: var(--dark); margin-bottom: 12px; }
-    .section-sub { text-align: center; max-width: 650px; margin: 0 auto 36px; color: #475569; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-    .card { background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 4px 14px rgba(10, 25, 47, 0.06); border-top: 4px solid var(--dark); }
-    .card h3 { color: var(--dark); margin-bottom: 10px; }
-    .areas { background: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
-    .area-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
-    .area-tag { background: var(--dark); color: #fff; padding: 9px 18px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; text-decoration: none; }
-    .area-tag:hover { background: var(--accent); color: var(--dark); }
-    .form-box { background: #fff; max-width: 640px; margin: auto; padding: 30px; border-radius: 10px; box-shadow: 0 4px 16px rgba(10, 25, 47, 0.08); border: 1px solid #e2e8f0; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 0.9rem; color: var(--dark); }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; background: #f8fafc; }
-    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem; margin-bottom: 16px; color: #475569; }
-    .consent input { width: auto; margin-top: 4px; }
-    button.submit-btn { width: 100%; background: var(--dark); color: var(--accent); border: none; padding: 14px; font-size: 1.05rem; font-weight: bold; border-radius: 6px; cursor: pointer; }
-    button.submit-btn:hover { background: var(--primary); }
-    button.submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    #form-msg { margin-top: 14px; padding: 12px; border-radius: 6px; display: none; font-weight: bold; text-align: center; }
-    #form-msg.ok { display: block; background: #e3f9e5; color: #0c6b2c; }
-    #form-msg.err { display: block; background: #ffe3e3; color: #a61b1b; }
-    .notice { max-width: 760px; margin: 0 auto; text-align: center; font-size: 0.85rem; color: #475569; padding: 0 24px 30px; }
-    footer { background: var(--dark); color: #94a3b8; text-align: center; padding: 28px 24px; font-size: 0.9rem; border-top: 3px solid var(--accent); }
-  </style>
+  <title>DadeHVAC | AC Repair & Installation Requests in Miami-Dade County</title>
+  <meta name="description" content="Request AC repair, maintenance, or installation in Miami-Dade County. Free estimate requests for Miami, Hialeah, Doral, Coral Gables, Homestead, Aventura, Kendall and Miami Beach, plus practical AC guides for South Florida homeowners." />
+  <link rel="canonical" href="https://dadehvac.com/" />
+  <meta property="og:title" content="DadeHVAC | AC Repair & Installation Requests in Miami-Dade" />
+  <meta property="og:description" content="Request a free AC estimate in Miami-Dade County and read practical AC guides for South Florida." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dadehvac.com/" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header>
     <div class="nav">
-      <a href="/" class="logo">Dade<span>HVAC</span></a>
-      <div class="nav-links">
+      <div class="logo">Dade<span>HVAC</span></div>
+      <nav class="nav-links">
         <a href="#services">Services</a>
-        <a href="#areas">Service Areas</a>
-        <a href="#request" class="btn-cta">Request Service</a>
-      </div>
+        <a href="#cities">Cities</a>
+        <a href="#guides">AC Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="#request" class="btn">Free Estimate</a>
+      </nav>
     </div>
   </header>
 
   <section class="hero">
-    <h1>Fast &amp; Reliable AC &amp; HVAC Repair Requests in Miami-Dade</h1>
-    <p>We connect homeowners and businesses across Miami-Dade County with independent local cooling specialists for urgent repairs, seasonal tune-ups, and new installations.</p>
-    <a href="#request" class="btn-cta">Get Free Estimate</a>
+    <div class="hero-inner">
+      <div>
+        <span class="badge">MIAMI-DADE COUNTY</span>
+        <h1>AC not cooling? Get matched with a <em>local HVAC pro</em></h1>
+        <p>Tell us what's wrong with your air conditioner. We forward your request to independent local HVAC professionals in Miami-Dade for repairs, maintenance, and new installations.</p>
+        <div class="hero-btns">
+          <a href="#request" class="btn">Get Free Estimate</a>
+          <a href="#guides" class="btn btn-outline">Read AC Guides</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 420 320" role="img" aria-label="Illustration of an HVAC technician servicing an outdoor air conditioner">
+        <rect width="420" height="320" rx="24" fill="#12305a"/>
+        <circle cx="352" cy="58" r="30" fill="#ffc933"/>
+        <rect x="0" y="262" width="420" height="58" fill="#0b1f3a"/>
+        <rect x="205" y="118" width="170" height="146" rx="12" fill="#e8eef6"/>
+        <rect x="205" y="118" width="170" height="14" rx="7" fill="#c3cfdf"/>
+        <circle cx="290" cy="196" r="52" fill="#c3cfdf"/>
+        <circle cx="290" cy="196" r="42" fill="#8ea2bf"/>
+        <g stroke="#e8eef6" stroke-width="7" stroke-linecap="round">
+          <line x1="290" y1="196" x2="290" y2="160"/>
+          <line x1="290" y1="196" x2="322" y2="214" />
+          <line x1="290" y1="196" x2="258" y2="214" />
+        </g>
+        <circle cx="290" cy="196" r="7" fill="#0b1f3a"/>
+        <rect x="224" y="250" width="12" height="14" fill="#9fb0c7"/>
+        <rect x="344" y="250" width="12" height="14" fill="#9fb0c7"/>
+        <rect x="95" y="196" width="46" height="68" rx="8" fill="#0b1f3a"/>
+        <rect x="100" y="150" width="38" height="58" rx="10" fill="#ffc933"/>
+        <rect x="100" y="172" width="38" height="8" fill="#e6b000"/>
+        <circle cx="119" cy="128" r="19" fill="#e9b98d"/>
+        <path d="M98 126 Q119 92 140 126 L146 126 L146 132 L92 132 L92 126 Z" fill="#ffc933"/>
+        <rect x="108" y="118" width="22" height="6" rx="3" fill="#e6b000"/>
+        <path d="M134 160 L196 180" stroke="#ffc933" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="200" cy="182" r="8" fill="#e9b98d"/>
+        <path d="M198 168 L212 156" stroke="#c3cfdf" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="214" cy="154" r="7" fill="none" stroke="#c3cfdf" stroke-width="4"/>
+        <rect x="60" y="244" width="40" height="20" rx="4" fill="#ffc933"/>
+        <rect x="72" y="238" width="16" height="8" rx="3" fill="none" stroke="#e6b000" stroke-width="3"/>
+        <g fill="#ffffff" opacity=".75"><circle cx="40" cy="60" r="3"/><circle cx="90" cy="38" r="2"/><circle cx="150" cy="64" r="2.5"/><circle cx="250" cy="44" r="2"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="trust-inner">
+      <div>Free estimate requests</div>
+      <div>8 Miami-Dade areas covered</div>
+      <div>Repair, install &amp; maintenance</div>
+      <div>Simple 1-minute request form</div>
+    </div>
   </section>
 
   <section id="services" class="container">
-    <h2 class="section-title">HVAC &amp; Cooling Services</h2>
-    <p class="section-sub">Comprehensive heating, ventilation, and air conditioning solutions tailored to South Florida's climate.</p>
+    <h2 class="section-title">AC &amp; HVAC Services</h2>
+    <p class="section-sub">Air conditioning in South Florida runs almost all year, so problems rarely wait. Here is what you can request.</p>
     <div class="grid">
       <div class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b1f3a"/><path d="M34 12 L22 34 H31 L28 52 L42 28 H33 Z" fill="#ffc933"/></svg>
         <h3>Emergency AC Repair</h3>
-        <p>Rapid response for sudden breakdowns, warm air blowing from vents, refrigerant leaks, and electrical or compressor faults.</p>
+        <p>Warm air from the vents, unit not turning on, strange noises, water leaks, or a frozen coil. Request help and describe the problem.</p>
       </div>
       <div class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b1f3a"/><path d="M20 38 L36 22 L42 28 L26 44 Z" fill="#ffc933"/><circle cx="43" cy="21" r="7" fill="none" stroke="#ffc933" stroke-width="4"/><rect x="18" y="42" width="10" height="6" rx="3" transform="rotate(-45 23 45)" fill="#c3cfdf"/></svg>
         <h3>Preventive Maintenance</h3>
-        <p>Routine coil cleaning, airflow checks, and system inspections to improve efficiency and prevent costly summer failures.</p>
+        <p>Coil and drain cleaning, airflow checks, and system inspections to reduce breakdowns during the hottest months.</p>
       </div>
       <div class="card">
-        <h3>System Replacement &amp; Install</h3>
-        <p>High-efficiency central AC and heat pump installations for residential properties and commercial buildings.</p>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b1f3a"/><rect x="14" y="20" width="36" height="16" rx="4" fill="#ffc933"/><rect x="18" y="31" width="28" height="3" fill="#e6b000"/><path d="M22 42 Q24 48 22 52 M32 42 Q34 48 32 52 M42 42 Q44 48 42 52" stroke="#c3cfdf" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>New AC Installation</h3>
+        <p>Central AC, split systems, and heat pumps for homes, condos, and small businesses, with a written estimate from the contractor.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b1f3a"/><rect x="16" y="18" width="32" height="30" rx="3" fill="#ffc933"/><rect x="21" y="23" width="6" height="6" fill="#0b1f3a"/><rect x="31" y="23" width="6" height="6" fill="#0b1f3a"/><rect x="41" y="23" width="3" height="6" fill="#0b1f3a"/><rect x="21" y="33" width="6" height="6" fill="#0b1f3a"/><rect x="31" y="33" width="6" height="6" fill="#0b1f3a"/></svg>
+        <h3>Commercial HVAC</h3>
+        <p>Offices, restaurants, retail, and warehouse cooling: rooftop units, split systems, and routine service plans.</p>
       </div>
     </div>
   </section>
 
-  <section id="areas" class="areas">
+  <section id="how" class="band">
     <div class="container">
-      <h2 class="section-title">Serving All of Miami-Dade County</h2>
-      <p class="section-sub">Local coverage across major neighborhoods and municipalities.</p>
-      <div class="area-list">
-        <a href="doral-ac-repair.html" class="area-tag">Doral</a>
-        <span class="area-tag">Miami</span>
-        <span class="area-tag">Miami Beach</span>
-        <span class="area-tag">Hialeah</span>
-        <span class="area-tag">Coral Gables</span>
-        <span class="area-tag">Homestead</span>
-        <span class="area-tag">Aventura</span>
-        <span class="area-tag">Kendall</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Three simple steps from problem to estimate.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Send your request</h3><p>Fill out the short form with your city, the service you need, and what is going on with your AC.</p></div>
+        <div class="step"><div class="n">2</div><h3>We forward it</h3><p>Your request goes to an independent local HVAC professional who serves your area.</p></div>
+        <div class="step"><div class="n">3</div><h3>Get your estimate</h3><p>The contractor contacts you, discusses the job, and gives you a quote. You decide whether to hire them.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="request" class="container">
-    <h2 class="section-title">Request AC Service</h2>
-    <p class="section-sub">Fill out the form below with your cooling issue and contact details.</p>
-    <div class="form-box">
-      <form id="lead-form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="72f650f4-5219-4ecd-9ae5-b0348b0272bf" />
-        <input type="hidden" name="subject" value="New AC service request - DadeHVAC.com" />
-        <input type="hidden" name="from_name" value="DadeHVAC.com" />
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
-
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input id="name" name="name" type="text" required placeholder="John Doe" />
-        </div>
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input id="phone" name="phone" type="tel" required placeholder="(305) 555-0199" />
-        </div>
-        <div class="form-group">
-          <label for="city">City in Miami-Dade</label>
-          <input id="city" name="city" type="text" required placeholder="Miami, Doral, Hialeah..." />
-        </div>
-        <div class="form-group">
-          <label for="service">Service Needed</label>
-          <select id="service" name="service">
-            <option value="Emergency AC Repair">Emergency AC Repair</option>
-            <option value="AC Maintenance">AC Maintenance</option>
-            <option value="New AC Installation">New AC Installation</option>
-            <option value="Commercial HVAC">Commercial HVAC</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="details">Issue Details</label>
-          <textarea id="details" name="details" rows="3" placeholder="Describe the problem with your AC unit..."></textarea>
-        </div>
-        <label class="consent">
-          <input type="checkbox" name="consent" value="yes" required />
-          <span>I agree to be contacted by phone, text, or email by DadeHVAC or an independent HVAC professional about my request.</span>
-        </label>
-        <button type="submit" class="submit-btn" id="submit-btn">Send Request</button>
-        <div id="form-msg" role="status"></div>
-      </form>
+  <section id="cities" class="container">
+    <h2 class="section-title">Areas We Cover in Miami-Dade</h2>
+    <p class="section-sub">Every neighborhood has its own building types and AC challenges. Here is what to keep in mind where you live.</p>
+    <div class="cities">
+      <div class="city"><h3>Miami</h3><p>A dense mix of houses, apartments, and condos. Heavy humidity means AC systems run long hours, and clogged drain lines and dirty coils are common causes of breakdowns.</p><a href="/ac-repair-miami/">AC repair in Miami &rarr;</a></div>
+      <div class="city"><h3>Miami Beach</h3><p>Salt air near the coast can corrode outdoor units and coils faster than inland. Many older buildings and condos also have tight equipment spaces and building rules for contractors.</p><a href="/ac-repair-miami-beach/">AC repair in Miami Beach &rarr;</a></div>
+      <div class="city"><h3>Hialeah</h3><p>Many single-family homes and small commercial buildings, including older properties where aging equipment and ductwork often need attention.</p><a href="/ac-repair-hialeah/">AC repair in Hialeah &rarr;</a></div>
+      <div class="city"><h3>Coral Gables</h3><p>Known for established homes, some with older construction and custom layouts. Installations may need extra planning for ductwork and placement of equipment.</p><a href="/ac-repair-coral-gables/">AC repair in Coral Gables &rarr;</a></div>
+      <div class="city"><h3>Doral</h3><p>A mix of newer homes and townhomes with many offices and warehouses nearby, so both residential and commercial cooling requests are common.</p><a href="/ac-repair-doral/">AC repair in Doral &rarr;</a></div>
+      <div class="city"><h3>Homestead</h3><p>At the southern end of the county, with larger lots and a wider spread of properties. Outdoor units here face heavy sun, rain, and storm season exposure.</p><a href="/ac-repair-homestead/">AC repair in Homestead &rarr;</a></div>
+      <div class="city"><h3>Aventura</h3><p>Largely high-rise condos and retail centers. AC work often requires coordination with the building or association, so ask early about access and approval rules.</p><a href="/ac-repair-aventura/">AC repair in Aventura &rarr;</a></div>
+      <div class="city"><h3>Kendall</h3><p>A large suburban area of single-family homes. Systems that have run through many South Florida summers often benefit from a tune-up or a replacement evaluation.</p><a href="/ac-repair-kendall/">AC repair in Kendall &rarr;</a></div>
     </div>
   </section>
-  <p class="notice">DadeHVAC is an independent referral service. We are not an HVAC contractor and do not perform repairs or installations.</p>
+
+  <section id="guides" class="band">
+    <div class="container">
+      <h2 class="section-title">AC Guides for South Florida</h2>
+      <p class="section-sub">Practical answers to the questions homeowners ask most. Tap a guide to read it.</p>
+      <div class="guides">
+
+        <details>
+          <summary><span><span class="tag">TROUBLESHOOTING</span>Why is my AC blowing warm air?</span></summary>
+          <div class="answer">
+            <p>Before you call for service, a few simple checks can sometimes save you a visit:</p>
+            <ul>
+              <li><b>Thermostat:</b> make sure it is set to Cool, the temperature is below the room temperature, and the batteries are fine.</li>
+              <li><b>Air filter:</b> a very dirty filter restricts airflow and can cause weak or warm air. Replace it if it is clogged.</li>
+              <li><b>Breaker:</b> check whether the AC breaker tripped. If you reset it once and it trips again, stop and call a professional.</li>
+              <li><b>Outdoor unit:</b> clear leaves and debris around it and make sure the fan is spinning.</li>
+              <li><b>Ice on the coil or lines:</b> turn the system off and let it thaw. Ice usually points to low airflow or a refrigerant problem.</li>
+              <li><b>Water near the indoor unit:</b> a clogged condensate drain can trigger a safety switch that shuts the system down.</li>
+            </ul>
+            <p>Low refrigerant, a failing capacitor or compressor, and electrical faults need a licensed technician. Do not open electrical panels or handle refrigerant yourself.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="tag">MAINTENANCE</span>How often should you service your AC in Miami-Dade?</span></summary>
+          <div class="answer">
+            <p>South Florida systems work harder and longer than in most of the country, so regular care matters more.</p>
+            <ul>
+              <li><b>Filters:</b> check monthly and replace as needed. Many homes need a new filter every one to three months, depending on the filter type, pets, and dust.</li>
+              <li><b>Professional tune-up:</b> at least once a year, ideally before the hot, humid season starts.</li>
+              <li><b>Condensate drain:</b> humidity creates a lot of water. Ask the technician to check and flush the drain line.</li>
+              <li><b>Outdoor unit:</b> keep plants trimmed back and rinse off dirt gently. Coastal homes should watch for corrosion.</li>
+            </ul>
+            <p>Routine service helps catch small issues early, before they turn into a breakdown on the hottest day of the year.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="tag">BUYING GUIDE</span>Repair or replace your AC? How to decide</span></summary>
+          <div class="answer">
+            <p>There is no single rule, but these points help:</p>
+            <ul>
+              <li><b>Age:</b> many systems are near the end of their useful life after roughly 10 to 15 years, especially in hot, humid climates.</li>
+              <li><b>Repair history:</b> if you are paying for repairs often, replacement may cost less over time.</li>
+              <li><b>Repair cost vs. new system:</b> ask for a written quote for both and compare.</li>
+              <li><b>Energy bills:</b> a noticeable rise with no change in usage can mean the system has lost efficiency.</li>
+              <li><b>Refrigerant type:</b> older systems that use R-22 can be costly to service because that refrigerant has been phased out.</li>
+            </ul>
+            <p>When you replace a system, ask the contractor about sizing. A unit that is too big or too small cools poorly and handles humidity badly.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span><span class="tag">HIRING TIPS</span>How to choose an AC contractor in Miami-Dade</span></summary>
+          <div class="answer">
+            <ul>
+              <li><b>Verify the license:</b> look the contractor up on the Florida Department of Business and Professional Regulation website (myfloridalicense.com) and confirm the license is active.</li>
+              <li><b>Ask about insurance:</b> a legitimate contractor should be able to show proof.</li>
+              <li><b>Get a written estimate:</b> it should describe the work, equipment, and total price. For bigger jobs, compare more than one quote.</li>
+              <li><b>Ask about permits:</b> system replacements generally require a permit. Ask who will pull it.</li>
+              <li><b>Be careful with big upfront payments</b> and with anyone who pressures you to decide on the spot.</li>
+            </ul>
+            <p>DadeHVAC is a referral service. The contractor you speak with is responsible for their own license, insurance, pricing, and work.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Quick answers about using DadeHVAC.</p>
+    <div class="guides">
+      <details>
+        <summary>Does it cost anything to send a request?</summary>
+        <div class="answer"><p>No. Sending a request is free. Any repair or installation cost is agreed directly between you and the contractor.</p></div>
+      </details>
+      <details>
+        <summary>Is DadeHVAC an HVAC company?</summary>
+        <div class="answer"><p>No. DadeHVAC is an independent referral service. We forward your request to independent HVAC professionals. They perform the work under their own license and insurance.</p></div>
+      </details>
+      <details>
+        <summary>What happens after I submit the form?</summary>
+        <div class="answer"><p>Your details go to an independent contractor who serves your area, and they contact you by phone, text, or email to discuss the job and give an estimate.</p></div>
+      </details>
+      <details>
+        <summary>Do I have to hire the contractor?</summary>
+        <div class="answer"><p>No. You are free to compare quotes and choose anyone you like.</p></div>
+      </details>
+      <details>
+        <summary>Which areas do you serve?</summary>
+        <div class="answer"><p>Miami-Dade County, including Miami, Miami Beach, Hialeah, Coral Gables, Doral, Homestead, Aventura, and Kendall. Tell us your city in the form.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="request" class="form-wrap">
+    <div class="container">
+      <h2 class="section-title">Request AC Service</h2>
+      <p class="section-sub">Fill out the form with your cooling issue and contact details.</p>
+      <div class="form-box">
+        <form id="lead-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="72f650f4-5219-4ecd-9ae5-b0348b0272bf" />
+          <input type="hidden" name="subject" value="New AC service request - DadeHVAC.com" />
+          <input type="hidden" name="from_name" value="DadeHVAC.com" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" required placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" required placeholder="(305) 555-0199" />
+          </div>
+          <div class="form-group">
+            <label for="city">City in Miami-Dade</label>
+            <input id="city" name="city" type="text" required placeholder="Miami, Doral, Hialeah..." />
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service">
+              <option value="Emergency AC Repair">Emergency AC Repair</option>
+              <option value="AC Maintenance">AC Maintenance</option>
+              <option value="New AC Installation">New AC Installation</option>
+              <option value="Commercial HVAC">Commercial HVAC</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="details">Issue Details</label>
+            <textarea id="details" name="details" rows="3" placeholder="Describe the problem with your AC unit..."></textarea>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>I agree to be contacted by phone, text, or email by DadeHVAC or an independent HVAC professional about my request, and that my details may be shared with them. See the <a href="#privacy">privacy notice</a>.</span>
+          </label>
+          <button type="submit" class="submit-btn" id="submit-btn">Send Request</button>
+          <div id="form-msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <p class="notice">DadeHVAC is an independent referral service. We are not an HVAC contractor and do not perform repairs or installations. Requests are forwarded to independent local HVAC professionals who are responsible for their own licensing, insurance, pricing, and work. The guides on this page are general information, not professional advice for your specific system.</p>
+
+  <section id="privacy" class="privacy">
+    <h3>Privacy Notice</h3>
+    <p>We collect the information you submit in the form (name, phone number, city, service type, and details) only to respond to your request and to pass it to independent HVAC professionals who may contact you. We do not sell your information for unrelated purposes. To ask us to delete your information, contact us using the email below.</p>
+  </section>
 
   <footer>
-    <p>&copy; 2026 DadeHVAC.com &mdash; Miami-Dade County HVAC &amp; AC Service Referrals.</p>
+    <p>&copy; 2026 DadeHVAC.com — Miami-Dade County HVAC &amp; AC Service Referrals.</p>
+    <p>Contact: <a href="mailto:nourisellami09@gmail.com">nourisellami09@gmail.com</a></p>
   </footer>
 
-  <script>
-    const form = document.getElementById('lead-form');
-    const msg = document.getElementById('form-msg');
-    const btn = document.getElementById('submit-btn');
+  <a href="#request" class="btn float-cta">Get a Free Estimate</a>
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      msg.className = '';
-      msg.style.display = 'none';
-
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: new FormData(form)
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          msg.textContent = 'Thank you! Your request has been submitted.';
-          msg.className = 'ok';
-          form.reset();
-        } else {
-          msg.textContent = data.message || 'Error sending request.';
-          msg.className = 'err';
-        }
-      } catch {
-        msg.textContent = 'Network error. Please try again.';
-        msg.className = 'err';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Request';
-      }
-    });
-  </script>
+  <script src="/form.js"></script>
 </body>
-</html>
+            </html>
