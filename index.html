@@ -41,6 +41,7 @@
     .consent input { width: auto; margin-top: 4px; }
     button.submit-btn { width: 100%; background: var(--dark); color: var(--accent); border: none; padding: 14px; font-size: 1.05rem; font-weight: bold; border-radius: 6px; cursor: pointer; }
     button.submit-btn:hover { background: var(--primary); }
+    button.submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     #form-msg { margin-top: 14px; padding: 12px; border-radius: 6px; display: none; font-weight: bold; text-align: center; }
     #form-msg.ok { display: block; background: #e3f9e5; color: #0c6b2c; }
     #form-msg.err { display: block; background: #ffe3e3; color: #a61b1b; }
@@ -106,7 +107,7 @@
     <h2 class="section-title">Request AC Service</h2>
     <p class="section-sub">Fill out the form below with your cooling issue and contact details.</p>
     <div class="form-box">
-      <form id="lead-form" method="POST">
+      <form id="lead-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="72f650f4-5219-4ecd-9ae5-b0348b0272bf" />
         <input type="hidden" name="subject" value="New AC service request - DadeHVAC.com" />
         <input type="hidden" name="from_name" value="DadeHVAC.com" />
@@ -146,7 +147,6 @@
       </form>
     </div>
   </section>
-
   <p class="notice">DadeHVAC is an independent referral service. We are not an HVAC contractor and do not perform repairs or installations.</p>
 
   <footer>
@@ -157,9 +157,37 @@
     const form = document.getElementById('lead-form');
     const msg = document.getElementById('form-msg');
     const btn = document.getElementById('submit-btn');
-    const endpoint = ['https:', '', 'https://web3forms.com', 'submit'].join('/');
-    form.action = endpoint;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       btn.disabled = true;
+      btn.textContent = 'Sending...';
+      msg.className = '';
+      msg.style.display = 'none';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form)
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          msg.textContent = 'Thank you! Your request has been submitted.';
+          msg.className = 'ok';
+          form.reset();
+        } else {
+          msg.textContent = data.message || 'Error sending request.';
+          msg.className = 'err';
+        }
+      } catch {
+        msg.textContent = 'Network error. Please try again.';
+        msg.className = 'err';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Request';
+      }
+    });
+  </script>
+</body>
+</html>
