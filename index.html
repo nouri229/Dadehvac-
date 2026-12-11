@@ -3,45 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miami-Dade AC Repair Requests | DadeHVAC</title>
-  <meta name="description" content="Request local AC repair, maintenance, and HVAC installation quotes across Miami-Dade County." />
+  <title>AC & HVAC Repair Requests in Miami-Dade | DadeHVAC</title>
+  <meta name="description" content="Submit an AC or HVAC repair request in Miami-Dade County. Connect with independent local cooling specialists for urgent repairs, maintenance, and installations." />
+  <link rel="canonical" href="https://dadehvac.com" />
   <style>
-    :root { --primary: #0f2c59; --accent: #ffd166; --bg: #f5f7fb; --text: #1e293b; }
+    :root {
+      --primary: #0f2c59;
+      --primary-hover: #173d7a;
+      --accent: #ffd166;
+      --bg-light: #f5f7fb;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body { font-family: system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; background: #fff; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-main); line-height: 1.6; background: #ffffff; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary); text-decoration: none; }
-    .nav-links { display: flex; gap: 18px; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; }
-    .btn { display: inline-block; background: var(--accent); color: var(--primary); padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
-    .hero { background: linear-gradient(135deg, #0f2c59 0%, #1e40af 100%); color: #fff; padding: 72px 0; text-align: center; }
-    .hero h1 { font-size: 2.3rem; margin-bottom: 16px; line-height: 1.2; }
-    .hero p { max-width: 650px; margin: 0 auto 28px; font-size: 1.1rem; opacity: 0.95; }
-    section { padding: 60px 0; }
-    .bg-light { background: var(--bg); }
-    h2 { text-align: center; font-size: 1.85rem; color: var(--primary); margin-bottom: 12px; }
-    .subtitle { text-align: center; color: #475569; max-width: 620px; margin: 0 auto 36px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-    .card { background: #fff; padding: 26px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    
+    /* Header */
+    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+    
+    /* Buttons */
+    .btn { display: inline-block; background: var(--accent); color: var(--primary); padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; transition: transform 0.15s, opacity 0.2s; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .nav-links .btn { padding: 10px 18px; font-size: 0.9rem; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, #0f2c59 0%, #1e40af 100%); color: #ffffff; padding: 80px 0; text-align: center; }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.2; max-width: 780px; margin-left: auto; margin-right: auto; }
+    .hero p { max-width: 640px; margin: 0 auto 30px; font-size: 1.12rem; opacity: 0.95; }
+    .hero-note { display: block; margin-top: 14px; font-size: 0.88rem; opacity: 0.85; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .bg-light { background: var(--bg-light); }
+    h2 { text-align: center; font-size: 1.9rem; color: var(--primary); margin-bottom: 12px; }
+    .subtitle { text-align: center; color: var(--text-muted); max-width: 620px; margin: 0 auto 40px; font-size: 1.05rem; }
+
+    /* Cards & Grids */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+    .card { background: #ffffff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
-    .step-num { width: 38px; height: 38px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px; }
-    .cities { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-    .city-tag { background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; }
-    .form-box { max-width: 600px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-weight: 600; margin-bottom: 6px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
-    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; margin: 16px 0; }
+    .card p { color: var(--text-muted); font-size: 0.98rem; }
+    .step-num { width: 40px; height: 40px; background: var(--primary); color: #ffffff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; font-size: 1.1rem; }
+
+    /* Cities */
+    .cities { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .city-tag { background: var(--primary); color: #ffffff; padding: 11px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.2s; }
+    .city-tag:hover { background: var(--primary-hover); }
+
+    /* Form */
+    .form-box { max-width: 600px; margin: 0 auto; background: #ffffff; padding: 34px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.07); border: 1px solid #e2e8f0; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text-main); font-size: 0.95rem; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; margin: 18px 0; color: var(--text-muted); }
     .check input { width: auto; margin-top: 4px; }
-    details { background: #fff; padding: 16px 20px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-    summary { font-weight: 700; cursor: pointer; color: var(--primary); }
-    details p { margin-top: 10px; color: #475569; }
-    footer { background: #0f172a; color: #cbd5e1; padding: 40px 0; font-size: 0.9rem; }
-    footer h4 { color: #fff; margin: 16px 0 6px; }
-    @media (max-width: 680px) { .nav-links a:not(.btn) { display: none; } .hero h1 { font-size: 1.8rem; } }
+    .check a { color: var(--primary); }
+    #status { margin-top: 14px; font-weight: 600; text-align: center; font-size: 0.95rem; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    details { background: #ffffff; padding: 18px 22px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+    summary { font-weight: 700; cursor: pointer; color: var(--primary); font-size: 1.02rem; }
+    details p { margin-top: 10px; color: var(--text-muted); font-size: 0.96rem; }
+
+    /* Footer */
+    footer { background: #0f172a; color: #cbd5e1; padding: 48px 0; font-size: 0.9rem; }
+    footer h4 { color: #ffffff; margin: 18px 0 6px; font-size: 1rem; }
+    footer p { margin-bottom: 10px; }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 60px 0; }
+      .hero h1 { font-size: 1.85rem; }
+      .form-box { padding: 24px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -52,18 +95,19 @@
     <nav class="nav-links">
       <a href="#services">Services</a>
       <a href="#how">How It Works</a>
-      <a href="#areas">Areas</a>
+      <a href="#areas">Service Areas</a>
       <a href="#faq">FAQ</a>
-      <a href="#request" class="btn">Get Quote</a>
+      <a href="#request" class="btn">Get Free Quote</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="container">
-    <h1>AC & HVAC Repair Requests in Miami-Dade</h1>
-    <p>Submit your cooling issue once. We forward your request to independent local technicians for urgent repairs, tune-ups, and new installations.</p>
-    <a href="#request" class="btn">Request Free Estimate</a>
+    <h1>AC & HVAC Repair Requests in Miami-Dade County</h1>
+    <p>Describe your cooling issue once. We forward your request to independent local HVAC technicians for urgent repairs, seasonal maintenance, and new installations.</p>
+    <a href="#request" class="btn">Request a Free Quote</a>
+    <span class="hero-note">Free to submit &bull; No obligation to hire</span>
   </div>
 </section>
 
@@ -74,15 +118,15 @@
     <div class="grid">
       <div class="card">
         <h3>Urgent AC Repair</h3>
-        <p>Fast help for warm air, refrigerant leaks, frozen coils, and sudden electrical or compressor failures.</p>
+        <p>Fast assistance for warm air blowing from vents, refrigerant leaks, frozen coils, and sudden electrical or compressor faults.</p>
       </div>
       <div class="card">
         <h3>Preventive Maintenance</h3>
-        <p>Seasonal coil cleaning, drain line flushing, and system tune-ups to boost cooling efficiency.</p>
+        <p>Routine coil cleaning, condensate drain flushing, and airflow checks to improve efficiency and prevent costly breakdowns.</p>
       </div>
       <div class="card">
-        <h3>System Replacement</h3>
-        <p>High-efficiency central air conditioners and heat pumps installed for homes and businesses.</p>
+        <h3>System Replacement & Install</h3>
+        <p>High-efficiency central air conditioners and heat pump installations for residential homes and commercial properties.</p>
       </div>
     </div>
   </div>
@@ -91,22 +135,22 @@
 <section id="how" class="bg-light">
   <div class="container">
     <h2>How It Works</h2>
-    <p class="subtitle">Three quick steps with zero obligation.</p>
-    <div class="grid" style="text-align:center;">
+    <p class="subtitle">Three simple steps, no account required.</p>
+    <div class="grid" style="text-align: center;">
       <div class="card">
         <div class="step-num">1</div>
-        <h3>Describe the Issue</h3>
-        <p>Enter your city, service type, and cooling symptoms in our short form.</p>
+        <h3>Submit Your Request</h3>
+        <p>Fill out the short form with your city, the service needed, and a brief description of the cooling issue.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
-        <h3>Matched With Pros</h3>
-        <p>We route your request to independent HVAC providers serving your neighborhood.</p>
+        <h3>Forwarded to Local Pros</h3>
+        <p>We route your request to independent HVAC professionals serving your neighborhood in Miami-Dade.</p>
       </div>
       <div class="card">
         <div class="step-num">3</div>
         <h3>Compare & Decide</h3>
-        <p>Review estimates directly from local pros and choose the right fit for your budget.</p>
+        <p>Local providers contact you directly with estimates so you can choose the right fit for your budget.</p>
       </div>
     </div>
   </div>
@@ -115,7 +159,7 @@
 <section id="areas">
   <div class="container">
     <h2>Miami-Dade Service Areas</h2>
-    <p class="subtitle">Click your city to request local HVAC assistance:</p>
+    <p class="subtitle">Select your city below to request local HVAC assistance:</p>
     <div class="cities">
       <a href="#request" class="city-tag">Miami</a>
       <a href="#request" class="city-tag">Miami Beach</a>
@@ -136,68 +180,19 @@
     <div class="form-box">
       <form id="leadForm" action="https://web3forms.com" method="POST">
         <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE" />
+        <input type="hidden" name="subject" value="New AC Service Request - DadeHVAC" />
         <div class="field">
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" required />
+          <input type="text" id="name" name="name" placeholder="John Doe" required />
         </div>
         <div class="field">
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" required />
+          <input type="tel" id="phone" name="phone" placeholder="(305) 555-0199" required />
         </div>
         <div class="field">
           <label for="city">City in Miami-Dade</label>
           <input type="text" id="city" name="city" placeholder="e.g. Doral" required />
         </div>
         <div class="field">
-          <label for="service">Service Type</label>
+          <label for="service">Service Needed</label>
           <select id="service" name="service">
-            <option>Urgent AC Repair</option>
-            <option>AC Maintenance</option>
-            <option>New Installation</option>
-            <option>Commercial HVAC</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="details">Problem Details</label>
-          <textarea id="details" name="details" rows="3" required></textarea>
-        </div>
-        <div class="check">
-          <input type="checkbox" id="consent" required />
-          <label for="consent">I agree to be contacted by DadeHVAC or independent HVAC pros regarding my request. See Privacy Notice below.</label>
-        </div>
-        <button type="submit" class="btn" style="width:100%;">Submit Request</button>
-        <p id="status" style="margin-top:12px; font-weight:600; text-align:center;"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="container" style="max-width:780px;">
-    <h2>Frequently Asked Questions</h2>
-    <details>
-      <summary>Is DadeHVAC a licensed contractor?</summary>
-      <p>No. DadeHVAC is a free referral platform that connects property owners with independent local HVAC professionals.</p>
-    </details>
-    <details>
-      <summary>Is there any obligation to hire?</summary>
-      <p>None at all. You are free to compare quotes and decide whether to hire a provider.</p>
-    </details>
-    <details>
-      <summary>How should I verify a contractor?</summary>
-      <p>Always ask for a valid Florida HVAC license number, insurance proof, and a written estimate before work begins.</p>
-    </details>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p><strong>Disclaimer:</strong> DadeHVAC is an independent referral service and does not perform HVAC repairs or installations. All work is performed by independent contractors responsible for their own licensing and pricing.</p>
-    <h4>Privacy Notice</h4>
-    <p>We use your submitted contact and issue details solely to process your request and connect you with local HVAC professionals. We do not sell personal data.</p>
-    <p style="margin-top:20px;">&copy; 2026 DadeHVAC.com — Miami-Dade County, FL.</p>
-  </div>
-</footer>
-
-<script>
-  const form = document.getElementById('leadForm');
