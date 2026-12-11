@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AC & HVAC Repair Requests in Miami-Dade | DadeHVAC</title>
-  <meta name="description" content="Submit an AC or HVAC repair request in Miami-Dade County. Connect with independent local cooling specialists for urgent repairs, maintenance, and installations." />
-  <link rel="canonical" href="https://dadehvac.com" />
+  <title>AC Repair Requests in Miami-Dade County | DadeHVAC</title>
+  <meta name="description" content="Submit an AC or HVAC repair request in Miami-Dade County. DadeHVAC forwards your request to independent local pros for repairs, tune-ups, and installations." />
+  <link rel="canonical" href="https://dadehvac.com/" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AC Repair Requests in Miami-Dade County | DadeHVAC" />
+  <meta property="og:description" content="Describe your AC problem once and get connected with independent local HVAC pros in Miami-Dade." />
+  <meta property="og:url" content="https://dadehvac.com/" />
+
   <style>
     :root {
       --primary: #0f2c59;
@@ -18,8 +25,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-main); line-height: 1.6; background: #ffffff; }
+    img { max-width: 100%; }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
     /* Header */
     header { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
     .nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
@@ -27,17 +36,19 @@
     .nav-links { display: flex; gap: 22px; align-items: center; }
     .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--primary); }
-    
+
     /* Buttons */
-    .btn { display: inline-block; background: var(--accent); color: var(--primary); padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; transition: transform 0.15s, opacity 0.2s; }
+    .btn { display: inline-block; background: var(--accent); color: var(--primary); padding: 12px 24px; border-radius: 6px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform 0.15s, opacity 0.2s; }
     .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .nav-links .btn { padding: 10px 18px; font-size: 0.9rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .nav-links .btn { color: var(--primary); padding: 10px 18px; font-size: 0.9rem; }
+    .nav-links .btn:hover { color: var(--primary); }
 
     /* Hero */
     .hero { background: linear-gradient(135deg, #0f2c59 0%, #1e40af 100%); color: #ffffff; padding: 80px 0; text-align: center; }
     .hero h1 { font-size: 2.4rem; margin-bottom: 16px; line-height: 1.2; max-width: 780px; margin-left: auto; margin-right: auto; }
     .hero p { max-width: 640px; margin: 0 auto 30px; font-size: 1.12rem; opacity: 0.95; }
-    .hero-note { display: block; margin-top: 14px; font-size: 0.88rem; opacity: 0.85; }
+    .hero-note { display: block; margin-top: 14px; font-size: 0.88rem; opacity: 0.9; }
 
     /* Sections */
     section { padding: 64px 0; }
@@ -46,11 +57,18 @@
     .subtitle { text-align: center; color: var(--text-muted); max-width: 620px; margin: 0 auto 40px; font-size: 1.05rem; }
 
     /* Cards & Grids */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
     .card { background: #ffffff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.2rem; }
     .card p { color: var(--text-muted); font-size: 0.98rem; }
     .step-num { width: 40px; height: 40px; background: var(--primary); color: #ffffff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; font-size: 1.1rem; }
+    .center { text-align: center; }
+    .trust .card { border-left: 4px solid var(--accent); }
+    .card a { color: var(--primary); }
+
+    /* Photos */
+    .photos { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 36px; }
+    .photos img { width: 100%; max-width: 500px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 
     /* Cities */
     .cities { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
@@ -58,15 +76,17 @@
     .city-tag:hover { background: var(--primary-hover); }
 
     /* Form */
-    .form-box { max-width: 600px; margin: 0 auto; background: #ffffff; padding: 34px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.07); border: 1px solid #e2e8f0; }
+    .form-box { max-width: 600px; margin: 0 auto; background: #ffffff; padding: 34px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
     .field { margin-bottom: 18px; }
     .field label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text-main); font-size: 0.95rem; }
-    .field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-family: inherit; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; font-family: inherit; background: #ffffff; color: var(--text-main); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,44,89,0.15); }
+    .hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 5px; }
     .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; margin: 18px 0; color: var(--text-muted); }
-    .check input { width: auto; margin-top: 4px; }
+    .check input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
     .check a { color: var(--primary); }
-    #status { margin-top: 14px; font-weight: 600; text-align: center; font-size: 0.95rem; }
+    .form-box .btn { width: 100%; }
+    #status { margin-top: 14px; font-weight: 600; text-align: center; font-size: 0.95rem; min-height: 1.4em; }
 
     /* FAQ */
     .faq-wrap { max-width: 780px; margin: 0 auto; }
@@ -84,15 +104,32 @@
       .hero { padding: 60px 0; }
       .hero h1 { font-size: 1.85rem; }
       .form-box { padding: 24px 20px; }
+      section { padding: 48px 0; }
     }
   </style>
+
+  <!-- FAQ structured data (matches the visible FAQ) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is DadeHVAC an HVAC company?", "acceptedAnswer": { "@type": "Answer", "text": "No. DadeHVAC is an independent referral service. We do not perform repairs or installations. Your request is forwarded to independent local HVAC professionals who are responsible for their own licensing, pricing, and work." } },
+      { "@type": "Question", "name": "What happens after I submit a request?", "acceptedAnswer": { "@type": "Answer", "text": "Your details are passed to independent HVAC professionals who may contact you by phone, text, or email. Response times vary by provider." } },
+      { "@type": "Question", "name": "Am I required to hire anyone?", "acceptedAnswer": { "@type": "Answer", "text": "No. Submitting a request does not obligate you to hire anyone. You decide whether to accept a provider's estimate." } },
+      { "@type": "Question", "name": "How do I choose a contractor?", "acceptedAnswer": { "@type": "Answer", "text": "Ask for the contractor's Florida license number, proof of insurance, a written estimate, and warranty terms before approving any work. You can check a license with the Florida Department of Business and Professional Regulation." } },
+      { "@type": "Question", "name": "Which areas do you cover?", "acceptedAnswer": { "@type": "Answer", "text": "We accept requests across Miami-Dade County, including Miami, Miami Beach, Hialeah, Coral Gables, Doral, Homestead, Aventura, and Kendall." } },
+      { "@type": "Question", "name": "What should I include in my request?", "acceptedAnswer": { "@type": "Answer", "text": "Describe the symptoms (for example warm air, strange noises, water leaks, or a frozen coil), the type of system if you know it, and your city. More detail helps providers understand the problem before they call." } }
+    ]
+  }
+  </script>
 </head>
 <body>
 
 <header>
   <div class="container nav">
-    <a href="#" class="logo">DadeHVAC</a>
-    <nav class="nav-links">
+    <a href="/" class="logo">DadeHVAC</a>
+    <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#how">How It Works</a>
       <a href="#areas">Service Areas</a>
@@ -102,32 +139,39 @@
   </div>
 </header>
 
+<main>
+
 <section class="hero">
   <div class="container">
-    <h1>AC & HVAC Repair Requests in Miami-Dade County</h1>
+    <h1>AC &amp; HVAC Repair Requests in Miami-Dade County</h1>
     <p>Describe your cooling issue once. We forward your request to independent local HVAC technicians for urgent repairs, seasonal maintenance, and new installations.</p>
-    <a href="#request" class="btn">Request a Free Quote</a>
+    <a href="#request" class="btn">Request a Free Quote from Local Pros</a>
     <span class="hero-note">Free to submit &bull; No obligation to hire</span>
   </div>
 </section>
 
 <section id="services">
   <div class="container">
-    <h2>Cooling & HVAC Services</h2>
+    <h2>Cooling &amp; HVAC Services</h2>
     <p class="subtitle">Connect with local specialists equipped for South Florida's heat and humidity.</p>
     <div class="grid">
       <div class="card">
-        <h3>Urgent AC Repair</h3>
-        <p>Fast assistance for warm air blowing from vents, refrigerant leaks, frozen coils, and sudden electrical or compressor faults.</p>
+        <h3>Urgent AC Repair Requests</h3>
+        <p>Request help for warm air blowing from vents, refrigerant leaks, frozen coils, and sudden electrical or compressor faults.</p>
       </div>
       <div class="card">
         <h3>Preventive Maintenance</h3>
-        <p>Routine coil cleaning, condensate drain flushing, and airflow checks to improve efficiency and prevent costly breakdowns.</p>
+        <p>Routine coil cleaning, condensate drain flushing, and airflow checks to improve efficiency and help prevent costly breakdowns.</p>
       </div>
       <div class="card">
-        <h3>System Replacement & Install</h3>
+        <h3>System Replacement &amp; Install</h3>
         <p>High-efficiency central air conditioners and heat pump installations for residential homes and commercial properties.</p>
       </div>
+    </div>
+
+    <div class="photos">
+      <img src="ac-repair-1.jpg" alt="Technician servicing an outdoor AC unit in Miami-Dade" width="500" height="333" loading="lazy" decoding="async" />
+      <img src="ac-repair-2.jpg" alt="Air conditioning maintenance check in Miami" width="500" height="333" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
@@ -136,7 +180,7 @@
   <div class="container">
     <h2>How It Works</h2>
     <p class="subtitle">Three simple steps, no account required.</p>
-    <div class="grid" style="text-align: center;">
+    <div class="grid center">
       <div class="card">
         <div class="step-num">1</div>
         <h3>Submit Your Request</h3>
@@ -149,50 +193,203 @@
       </div>
       <div class="card">
         <div class="step-num">3</div>
-        <h3>Compare & Decide</h3>
-        <p>Local providers contact you directly with estimates so you can choose the right fit for your budget.</p>
+        <h3>Compare &amp; Decide</h3>
+        <p>A provider may contact you with an estimate. You decide whether to move forward.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="areas">
+<section class="trust">
   <div class="container">
-    <h2>Miami-Dade Service Areas</h2>
-    <p class="subtitle">Select your city below to request local HVAC assistance:</p>
-    <div class="cities">
-      <a href="#request" class="city-tag">Miami</a>
-      <a href="#request" class="city-tag">Miami Beach</a>
-      <a href="#request" class="city-tag">Hialeah</a>
-      <a href="#request" class="city-tag">Coral Gables</a>
-      <a href="#request" class="city-tag">Doral</a>
-      <a href="#request" class="city-tag">Homestead</a>
-      <a href="#request" class="city-tag">Aventura</a>
-      <a href="#request" class="city-tag">Kendall</a>
+    <h2>What to Know Before You Request</h2>
+    <p class="subtitle">We're upfront about who does what.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>We are a referral service</h3>
+        <p>DadeHVAC does not perform repairs or installations. The work is done by independent professionals.</p>
+      </div>
+      <div class="card">
+        <h3>Providers set their own terms</h3>
+        <p>Each professional is responsible for their own licensing, pricing, and workmanship.</p>
+      </div>
+      <div class="card">
+        <h3>Ask for a written estimate</h3>
+        <p>Before approving work, ask for the contractor's Florida license number, proof of insurance, and warranty terms.</p>
+      </div>
+      <div class="card">
+        <h3>Your data stays limited</h3>
+        <p>We share your details only to answer your request and do not sell them. See our <a href="#privacy">privacy notice</a>.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="request" class="bg-light">
+<section id="areas" class="bg-light">
+  <div class="container">
+    <h2>Serving All of Miami-Dade County</h2>
+    <p class="subtitle">Select your city to see local information and request HVAC assistance:</p>
+    <div class="cities">
+      <a href="/ac-repair-miami/" class="city-tag">Miami</a>
+      <a href="/ac-repair-miami-beach/" class="city-tag">Miami Beach</a>
+      <a href="/ac-repair-hialeah/" class="city-tag">Hialeah</a>
+      <a href="/ac-repair-coral-gables/" class="city-tag">Coral Gables</a>
+      <a href="/ac-repair-doral/" class="city-tag">Doral</a>
+      <a href="/ac-repair-homestead/" class="city-tag">Homestead</a>
+      <a href="/ac-repair-aventura/" class="city-tag">Aventura</a>
+      <a href="/ac-repair-kendall/" class="city-tag">Kendall</a>
+    </div>
+  </div>
+</section>
+
+<section id="request">
   <div class="container">
     <h2>Request AC Service</h2>
-    <p class="subtitle">Free to submit. Local pros reach out by phone, text, or email.</p>
+    <p class="subtitle">Free to submit. Local pros may reach out by phone, text, or email.</p>
     <div class="form-box">
-      <form id="leadForm" action="https://web3forms.com" method="POST">
+      <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE" />
         <input type="hidden" name="subject" value="New AC Service Request - DadeHVAC" />
+        <input type="hidden" name="from_name" value="DadeHVAC Website" />
+        <!-- Spam trap: leave hidden and unchecked -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
         <div class="field">
           <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" placeholder="John Doe" required />
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="John Doe" required />
         </div>
         <div class="field">
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" placeholder="(305) 555-0199" required />
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(305) 555-0199" required />
         </div>
         <div class="field">
           <label for="city">City in Miami-Dade</label>
-          <input type="text" id="city" name="city" placeholder="e.g. Doral" required />
+          <input type="text" id="city" name="city" list="city-list" autocomplete="address-level2" placeholder="e.g. Doral" required />
+          <datalist id="city-list">
+            <option value="Miami"></option>
+            <option value="Miami Beach"></option>
+            <option value="Hialeah"></option>
+            <option value="Coral Gables"></option>
+            <option value="Doral"></option>
+            <option value="Homestead"></option>
+            <option value="Aventura"></option>
+            <option value="Kendall"></option>
+          </datalist>
         </div>
         <div class="field">
           <label for="service">Service Needed</label>
-          <select id="service" name="service">
+          <select id="service" name="service" required>
+            <option value="Urgent AC Repair">Urgent AC Repair</option>
+            <option value="AC Maintenance">AC Maintenance</option>
+            <option value="New AC Installation">New AC Installation</option>
+            <option value="Commercial HVAC">Commercial HVAC</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Issue Details</label>
+          <textarea id="details" name="details" rows="4" placeholder="Example: AC is running but blowing warm air since this morning." required></textarea>
+          <p class="hint">Symptoms, system type, and any noises or leaks help providers prepare.</p>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="consent" name="consent" required />
+          <label for="consent">I agree to be contacted by phone, text, or email by DadeHVAC or an independent HVAC professional about my request, and that my details may be shared with them. See the <a href="#privacy">privacy notice</a>.</label>
+        </div>
+
+        <button type="submit" class="btn">Send Request</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="bg-light">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-wrap">
+      <details>
+        <summary>Is DadeHVAC an HVAC company?</summary>
+        <p>No. DadeHVAC is an independent referral service. We do not perform repairs or installations. Your request is forwarded to independent local HVAC professionals who are responsible for their own licensing, pricing, and work.</p>
+      </details>
+      <details>
+        <summary>What happens after I submit a request?</summary>
+        <p>Your details are passed to independent HVAC professionals who may contact you by phone, text, or email. Response times vary by provider.</p>
+      </details>
+      <details>
+        <summary>Am I required to hire anyone?</summary>
+        <p>No. Submitting a request does not obligate you to hire anyone. You decide whether to accept a provider's estimate.</p>
+      </details>
+      <details>
+        <summary>How do I choose a contractor?</summary>
+        <p>Ask for the contractor's Florida license number, proof of insurance, a written estimate, and warranty terms before approving any work. You can check a license with the Florida Department of Business and Professional Regulation.</p>
+      </details>
+      <details>
+        <summary>Which areas do you cover?</summary>
+        <p>We accept requests across Miami-Dade County, including Miami, Miami Beach, Hialeah, Coral Gables, Doral, Homestead, Aventura, and Kendall.</p>
+      </details>
+      <details>
+        <summary>What should I include in my request?</summary>
+        <p>Describe the symptoms (for example warm air, strange noises, water leaks, or a frozen coil), the type of system if you know it, and your city. More detail helps providers understand the problem before they call.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>Disclaimer:</strong> DadeHVAC is an independent referral service. We are not an HVAC contractor and do not perform repairs or installations. Requests are forwarded to independent local HVAC professionals who are responsible for their own licensing, pricing, and work.</p>
+
+    <h4 id="privacy">Privacy Notice</h4>
+    <p>We collect the information you submit in the form (name, phone number, city, service type, and details) only to respond to your request and to pass it to independent HVAC professionals who may contact you. We do not sell your information for unrelated purposes.</p>
+
+    <p style="margin-top:16px;">&copy; 2026 DadeHVAC.com &mdash; Miami-Dade County HVAC &amp; AC Service Referrals.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('leadForm');
+  var status = document.getElementById('status');
+  var btn = form.querySelector('button[type="submit"]');
+
+  function show(msg, ok) {
+    status.textContent = msg;
+    status.style.color = ok === true ? '#15803d' : (ok === false ? '#b91c1c' : '');
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    var key = form.elements['access_key'].value;
+    if (!key || key.indexOf('YOUR_') === 0) {
+      show('This form is not configured yet. Please try again later.', false);
+      return;
+    }
+
+    btn.disabled = true;
+    show('Sending...', null);
+
+    try {
+      var res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      var data = await res.json();
+      if (res.ok && data.success) {
+        show('Request sent! A local specialist may contact you soon.', true);
+        form.reset();
+      } else {
+        show('Something went wrong. Please check your details and try again.', false);
+      }
+    } catch (err) {
+      show('Network error. Please check your connection and try again.', false);
+    }
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
