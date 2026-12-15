@@ -2,38 +2,75 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dadehvac.com/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dadehvac.com/ac-repair-miami/</loc>
-    <priority>0.9</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dadehvac.com/ac-repair-miami-beach/</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://dadehvac.com/ac-repair-doral/</loc>
-    <priority>0.9</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dadehvac.com/ac-repair-hialeah/</loc>
-    <priority>0.9</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dadehvac.com/ac-repair-coral-gables/</loc>
-    <priority>0.9</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://dadehvac.com/ac-repair-aventura/</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://dadehvac.com/ac-repair-kendall/</loc>
-    <priority>0.9</priority>
+    <loc>https://dadehvac.com/ac-repair-doral/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dadehvac.com/ac-repair-homestead/</loc>
-    <priority>0.9</priority>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/ac-repair-aventura/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/ac-repair-kendall/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ac-replacement-coral-gables/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ac-installation-coral-gables/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ac-tune-up-doral/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ductless-ac-older-homes-doral/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ac-maintenance-south-beach-miami-beach/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://dadehvac.com/guides/ac-repair-service-miami-beach/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
